@@ -256,6 +256,11 @@ img {
   color: var(--text);
 }
 
+.card-qty {
+  margin: 0 10px 10px;
+  justify-content: center;
+}
+
 .segment {
   display: flex;
   gap: 8px;

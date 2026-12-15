@@ -54,6 +54,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
           next[k] = qty
         }
       }
+      const prevKeys = Object.keys(prev)
+      const nextKeys = Object.keys(next)
+      if (
+        prevKeys.length === nextKeys.length &&
+        nextKeys.every((k) => prev[k] === next[k])
+      ) {
+        return prev
+      }
       return next
     })
   }, [])

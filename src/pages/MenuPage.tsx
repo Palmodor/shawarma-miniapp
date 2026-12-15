@@ -8,12 +8,12 @@ import { haptic } from '../telegram'
 import { useEffect } from 'react'
 
 export function MenuPage() {
-  const cart = useCart()
+  const { syncMenu, add, qtyOf, setQty } = useCart()
   const { data, error, loading, reload } = usePoll(() => getMenu())
 
   useEffect(() => {
-    if (data) cart.syncMenu(data.items)
-  }, [data, cart])
+    if (data) syncMenu(data.items)
+  }, [data, syncMenu])
 
   if (loading && !data) return <Loading />
   if (error && !data) return <ErrorBlock message={error} onRetry={reload} />
@@ -29,34 +29,58 @@ export function MenuPage() {
           <section key={cat.id} className="category">
             <h2>{cat.name}</h2>
             <div className="item-grid">
-              {items.map((item) => (
-                <article
-                  key={item.id}
-                  className={`item-card${item.isAvailable ? '' : ' unavailable'}`}
-                >
-                  <Link to={`/item/${item.id}`}>
-                    <ItemPhoto src={item.photoUrl} alt={item.name} />
-                    <div className="item-card-body">
-                      <strong>{item.name}</strong>
-                      <span className="price">{item.price} ₽</span>
-                    </div>
-                  </Link>
-                  {item.isAvailable ? (
-                    <button
-                      type="button"
-                      className="btn-add"
-                      onClick={() => {
-                        cart.add(item.id)
-                        haptic('light')
-                      }}
-                    >
-                      Добавить
-                    </button>
-                  ) : (
-                    <span className="hint">Нет в наличии</span>
-                  )}
-                </article>
-              ))}
+              {items.map((item) => {
+                const qty = qtyOf(item.id)
+                return (
+                  <article
+                    key={item.id}
+                    className={`item-card${item.isAvailable ? '' : ' unavailable'}`}
+                  >
+                    <Link to={`/item/${item.id}`}>
+                      <ItemPhoto src={item.photoUrl} alt={item.name} />
+                      <div className="item-card-body">
+                        <strong>{item.name}</strong>
+                        <span className="price">{item.price} ₽</span>
+                      </div>
+                    </Link>
+                    {item.isAvailable ? (
+                      qty > 0 ? (
+                        <div className="qty card-qty">
+                          <button
+                            type="button"
+                            onClick={() => setQty(item.id, qty - 1)}
+                          >
+                            −
+                          </button>
+                          <span>{qty}</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQty(item.id, qty + 1)
+                              haptic('light')
+                            }}
+                          >
+                            +
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn-add"
+                          onClick={() => {
+                            add(item.id)
+                            haptic('light')
+                          }}
+                        >
+                          Добавить
+                        </button>
+                      )
+                    ) : (
+                      <span className="hint">Нет в наличии</span>
+                    )}
+                  </article>
+                )
+              })}
             </div>
           </section>
         )

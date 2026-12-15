@@ -18,7 +18,7 @@ export function ItemPage() {
 
   useEffect(() => {
     if (data) cart.syncMenu(data.items)
-  }, [data, cart])
+  }, [data, cart.syncMenu])
 
   if (loading && !data) return <Loading />
   if (error && !data) return <ErrorBlock message={error} onRetry={reload} />
