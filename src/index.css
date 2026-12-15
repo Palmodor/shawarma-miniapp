@@ -1,0 +1,379 @@
+:root {
+  --bg: var(--tg-theme-bg-color, #fff);
+  --text: var(--tg-theme-text-color, #111);
+  --hint: var(--tg-theme-hint-color, #999);
+  --accent: var(--tg-theme-button-color, #2481cc);
+  --accent-text: var(--tg-theme-button-text-color, #fff);
+  --card: var(--tg-theme-secondary-bg-color, #f4f4f5);
+  --destructive: var(--tg-theme-destructive-text-color, #e53935);
+  --link: var(--tg-theme-link-color, #2481cc);
+  --status-new: var(--accent);
+  --status-accepted: var(--link);
+  --status-cooking: var(--accent);
+  --status-delivering: var(--accent);
+  --status-done: var(--accent);
+  --status-cancelled: var(--hint);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: var(--tg-viewport-stable-height, 100vh);
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.app-shell {
+  min-height: var(--tg-viewport-stable-height, 100vh);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 64px;
+}
+
+.app-content {
+  flex: 1;
+}
+
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 4px;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0));
+  background: var(--card);
+  border-top: 1px solid color-mix(in srgb, var(--hint) 30%, transparent);
+  z-index: 20;
+}
+
+.tabbar a {
+  flex: 1;
+  text-align: center;
+  padding: 10px 4px;
+  color: var(--hint);
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.tabbar a.active {
+  color: var(--accent);
+  background: var(--bg);
+  font-weight: 600;
+}
+
+.page {
+  padding: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.page-with-button {
+  padding-bottom: 88px;
+}
+
+.page h1 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.page h2 {
+  margin: 20px 0 10px;
+  font-size: 17px;
+}
+
+.hint {
+  color: var(--hint);
+  font-size: 14px;
+}
+
+.price {
+  font-weight: 600;
+}
+
+.price.big {
+  font-size: 22px;
+}
+
+.state {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.category {
+  margin-bottom: 20px;
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.item-card {
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-card.unavailable {
+  opacity: 0.55;
+}
+
+.item-card-body {
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.item-photo.placeholder {
+  background: color-mix(in srgb, var(--hint) 25%, var(--card));
+}
+
+.btn-add,
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.btn-add {
+  margin: 0 10px 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--text);
+  margin: 8px 0;
+}
+
+.btn-danger {
+  background: color-mix(in srgb, var(--destructive) 15%, var(--card));
+  color: var(--destructive);
+  width: 100%;
+  margin-top: 12px;
+}
+
+.main-button-fallback {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0));
+  z-index: 30;
+}
+
+.cart-list,
+.order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cart-list li,
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.order-row-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.segment {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.segment button {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--card);
+  color: var(--text);
+}
+
+.segment button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  border: 1px solid color-mix(in srgb, var(--hint) 40%, transparent);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.form-error {
+  color: var(--destructive);
+  font-size: 14px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: var(--accent-text);
+  font-size: 12px;
+  background: var(--accent);
+}
+
+.status-new {
+  background: var(--status-new);
+}
+.status-accepted {
+  background: var(--status-accepted);
+}
+.status-cooking {
+  background: var(--status-cooking);
+}
+.status-delivering {
+  background: var(--status-delivering);
+}
+.status-done {
+  background: var(--status-done);
+}
+.status-cancelled {
+  background: var(--status-cancelled);
+}
+
+.back-link {
+  border: none;
+  background: transparent;
+  color: var(--link);
+  padding: 0 0 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chips button {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.chips button.active {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.warn {
+  background: color-mix(in srgb, var(--destructive) 12%, var(--card));
+  color: var(--destructive);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.admin-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
